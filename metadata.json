@@ -1,0 +1,6 @@
+{
+  "name": "BersihKos",
+  "description": "Aplikasi pemesanan jasa bersih-bersih kos dan kontrakan dalam tiga langkah mudah dengan petugas terverifikasi KTP, catatan zona privat, dan bukti foto before-after.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
