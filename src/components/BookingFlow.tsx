@@ -600,6 +600,39 @@ export function BookingFlow({
             );
           })}
         </div>
+        {/* Animated Booking Progress Bar */}
+        <div className="mt-2 px-1 flex items-center gap-2.5">
+          <div className="flex-1 h-1.5 rounded-full bg-slate-200/75 overflow-hidden">
+            <motion.div
+              initial={false}
+              animate={{
+                width:
+                  step === 1
+                    ? selectedPkgIds.length > 0
+                      ? '38%'
+                      : '18%'
+                    : step === 2
+                    ? selectedSlotId
+                      ? '74%'
+                      : '56%'
+                    : '100%',
+              }}
+              transition={{ type: 'spring', stiffness: 280, damping: 28 }}
+              className="h-full rounded-full brand-gradient"
+            />
+          </div>
+          <span className="font-mono text-[10px] font-bold tabular-nums text-[var(--apjb-deep)] shrink-0">
+            {step === 1
+              ? selectedPkgIds.length > 0
+                ? '38%'
+                : '18%'
+              : step === 2
+              ? selectedSlotId
+                ? '74%'
+                : '56%'
+              : '100%'}
+          </span>
+        </div>
       </nav>
 
       {/* Main Content Grid (Single-Column Touch Flow on Mobile, 2-Column on Desktop) */}
@@ -661,14 +694,20 @@ export function BookingFlow({
                         whileTap={{ scale: 0.985 }}
                         onClick={() => handleTogglePackage(pkg.id)}
                         aria-pressed={isSelected}
-                        className={`w-full text-left rounded-3xl border overflow-hidden transition-all cursor-pointer ${
+                        className={`group relative w-full text-left rounded-3xl border overflow-hidden transition-all cursor-pointer ${
                           isSelected
-                            ? `${theme.selectedBorder} ${theme.selectedBg} shadow-[0_14px_34px_-16px_rgba(10,78,78,0.28)] ring-2 ring-teal-500/20`
+                            ? `${theme.selectedBorder} ${theme.selectedBg} selected-glow`
                             : isBlockedByDeepClean
                             ? 'border-slate-200 bg-slate-50/80 opacity-65'
-                            : `card-luminous ${theme.hoverBorder}`
+                            : `card-luminous hover-lift ${theme.hoverBorder}`
                         }`}
                       >
+                        {isSelected && (
+                          <span
+                            aria-hidden="true"
+                            className="absolute left-0 top-0 bottom-0 w-1.5 brand-gradient z-10"
+                          />
+                        )}
                         <div className="flex flex-col sm:flex-row items-stretch">
                           <div
                             className={`relative sm:w-44 min-h-[124px] overflow-hidden ${theme.panelBg} flex items-center justify-center p-4 shrink-0 select-none`}
@@ -885,20 +924,26 @@ export function BookingFlow({
                           type="button"
                           disabled={!isAvailable}
                           onClick={() => isAvailable && setSelectedSlotId(slot.id)}
-                          className={`p-3.5 rounded-2xl border text-left transition-all min-h-[62px] flex items-center justify-between gap-2.5 ${
+                          className={`group relative p-3.5 rounded-2xl border text-left transition-all min-h-[64px] flex items-center justify-between gap-2.5 overflow-hidden ${
                             isChosen
-                              ? 'border-teal-600 bg-gradient-to-br from-teal-50 to-cyan-50/80 ring-2 ring-teal-500/20 shadow-sm'
+                              ? 'selected-glow bg-[var(--apjb-surface)]'
                               : isAvailable
-                              ? 'border-slate-200/80 bg-white/85 hover:border-teal-300 cursor-pointer active:scale-[0.98]'
+                              ? 'card-luminous hover-lift hover:border-[var(--apjb-mid)]/60 cursor-pointer active:scale-[0.98]'
                               : 'border-slate-200/60 bg-slate-50/70 text-slate-400 cursor-not-allowed'
                           }`}
                         >
+                          {isChosen && (
+                            <span
+                              aria-hidden="true"
+                              className="absolute left-0 top-0 bottom-0 w-1 brand-gradient"
+                            />
+                          )}
                           <div className="min-w-0">
                             <div className="flex items-center gap-1.5">
                               <Clock
                                 className={`w-3.5 h-3.5 shrink-0 ${
                                   isAvailable
-                                    ? 'text-[#0F766E]'
+                                    ? 'text-[var(--apjb-mid)]'
                                     : 'text-slate-400'
                                 }`}
                               />
@@ -913,17 +958,21 @@ export function BookingFlow({
                             </p>
                           </div>
 
-                          <span
-                            className={`text-xs font-bold shrink-0 ${
-                              isChosen
-                                ? 'text-[#0A4E4E]'
-                                : isAvailable
-                                ? 'text-slate-500'
-                                : 'text-slate-400'
-                            }`}
-                          >
-                            {isChosen ? 'Dipilih' : statusLabel}
-                          </span>
+                          {isChosen ? (
+                            <span className="w-6 h-6 rounded-full brand-gradient text-white flex items-center justify-center shrink-0 shadow-sm">
+                              <Check className="w-3.5 h-3.5" />
+                            </span>
+                          ) : (
+                            <span
+                              className={`text-xs font-bold shrink-0 ${
+                                isAvailable
+                                  ? 'text-slate-500 group-hover:text-[var(--apjb-mid)] transition-colors'
+                                  : 'text-slate-400'
+                              }`}
+                            >
+                              {statusLabel}
+                            </span>
+                          )}
                         </button>
                       );
                     })}

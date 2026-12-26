@@ -1042,12 +1042,18 @@ export function ProfileView({
                       setSelectedOrderId(order.id);
                       setMobileSheetOpen(true);
                     }}
-                    className={`w-full text-left p-4 rounded-3xl border transition-all space-y-3 cursor-pointer ${
+                    className={`relative overflow-hidden w-full text-left p-4 rounded-3xl border transition-all space-y-3 cursor-pointer ${
                       isSelected
-                        ? 'border-teal-600/80 bg-gradient-to-br from-teal-50/90 to-cyan-50/60 shadow-sm ring-2 ring-teal-500/15'
-                        : 'card-luminous hover:border-teal-300'
+                        ? 'selected-glow bg-[var(--apjb-surface)]'
+                        : 'card-luminous hover-lift hover:border-[var(--apjb-mid)]/60'
                     }`}
                   >
+                    {isSelected && (
+                      <span
+                        aria-hidden="true"
+                        className="absolute left-0 top-0 bottom-0 w-1.5 brand-gradient"
+                      />
+                    )}
                     <div className="flex items-center justify-between gap-2">
                       <span className="font-mono text-xs font-bold text-[#0F5C5C]">
                         {order.orderCode}

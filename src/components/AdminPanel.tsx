@@ -521,7 +521,7 @@ export function AdminPanel({
 
       {/* 4-Column Luminous KPI Strip */}
       <div className="grid grid-cols-2 lg:grid-cols-4 gap-3">
-        <div className="card-luminous rounded-2xl p-4 flex items-center justify-between gap-3">
+        <div className="card-luminous hover-lift rounded-2xl p-4 flex items-center justify-between gap-3">
           <div>
             <p className="text-[11px] font-medium text-slate-500">Pesanan</p>
             <p className="mt-1 text-2xl font-extrabold font-mono tabular-nums text-slate-900">
@@ -533,7 +533,7 @@ export function AdminPanel({
           </div>
         </div>
 
-        <div className="card-luminous rounded-2xl p-4 flex items-center justify-between gap-3">
+        <div className="card-luminous hover-lift rounded-2xl p-4 flex items-center justify-between gap-3">
           <div>
             <p className="text-[11px] font-medium text-slate-500">Aktif</p>
             <div className="mt-1 flex items-baseline gap-1.5">
@@ -550,7 +550,7 @@ export function AdminPanel({
           </div>
         </div>
 
-        <div className="card-luminous rounded-2xl p-4 flex items-center justify-between gap-3">
+        <div className="card-luminous hover-lift rounded-2xl p-4 flex items-center justify-between gap-3">
           <div>
             <p className="text-[11px] font-medium text-slate-500">Slot</p>
             <div className="mt-1 flex items-baseline gap-1.5">
@@ -567,7 +567,7 @@ export function AdminPanel({
           </div>
         </div>
 
-        <div className="card-luminous rounded-2xl p-4 flex items-center justify-between gap-3">
+        <div className="card-luminous hover-lift rounded-2xl p-4 flex items-center justify-between gap-3">
           <div>
             <p className="text-[11px] font-medium text-slate-500">Petugas</p>
             <div className="mt-1 flex items-baseline gap-1.5">

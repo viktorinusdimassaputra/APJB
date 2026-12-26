@@ -112,7 +112,7 @@ export function HowItWorksView({ onStartBooking }: HowItWorksViewProps) {
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.28, delay: 0.05 + idx * 0.06 }}
             whileHover={{ y: -3 }}
-            className="snap-start min-w-[228px] md:min-w-0 flex-1 card-luminous rounded-3xl overflow-hidden flex flex-col"
+            className="snap-start min-w-[228px] md:min-w-0 flex-1 card-luminous hover-lift rounded-3xl overflow-hidden flex flex-col"
           >
             <div
               className={`relative aspect-[4/3] overflow-hidden ${item.panelBg} flex items-center justify-center p-5 select-none`}
@@ -152,7 +152,7 @@ export function HowItWorksView({ onStartBooking }: HowItWorksViewProps) {
               initial={{ opacity: 0, y: 10 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.24, delay: 0.12 + idx * 0.04 }}
-              className="card-luminous rounded-2xl p-3.5 sm:p-4 flex items-center gap-3"
+              className="card-luminous hover-lift rounded-2xl p-3.5 sm:p-4 flex items-center gap-3"
             >
               <div
                 className={`w-10 h-10 rounded-xl ${g.well} text-white shadow-sm flex items-center justify-center shrink-0`}

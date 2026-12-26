@@ -141,6 +141,7 @@ function AppShell() {
       setAuthRole(null);
       setVerifiedPhone(null);
       setCurrentUser(null);
+      setSettingsOpen(false);
       setLoginInitialRole('customer');
       setLoginCustomerMode('login');
       setView('login');
@@ -162,6 +163,7 @@ function AppShell() {
     } catch {
       // ignore
     }
+    setSettingsOpen(false);
     setSessionToken(null);
     setAuthRole(null);
     setVerifiedPhone(null);
@@ -189,12 +191,22 @@ function AppShell() {
     } catch {
       // ignore
     }
+    setSettingsOpen(false);
     setSessionToken(null);
     setAuthRole(null);
     setAdminEmail(null);
     setGateNotice(null);
     setLoginInitialRole('admin');
     setView('login');
+  };
+
+  const handleSettingsLogout = async () => {
+    setSettingsOpen(false);
+    if (authRole === 'admin') {
+      await handleLogoutAdmin();
+    } else {
+      await handleSwitchCustomerAccount();
+    }
   };
 
   const handleOrderCreated = (_order: Order, user: UserProfile) => {
@@ -281,6 +293,10 @@ function AppShell() {
     }
   };
 
+  const isLoggedIn = Boolean(
+    (authRole === 'customer' && currentUser) || authRole === 'admin',
+  );
+
   const accountChipLabel =
     authRole === 'admin'
       ? t.nav.adminActive
@@ -352,17 +368,19 @@ function AppShell() {
               );
             })}
 
-            {/* Settings Button in Left Rail */}
-            <div className="pt-3 mt-3 border-t border-[var(--apjb-border)]">
-              <button
-                type="button"
-                onClick={() => setSettingsOpen(true)}
-                className="w-full flex items-center gap-3 px-3.5 min-h-[46px] rounded-2xl text-sm font-semibold text-slate-600 hover:bg-slate-500/[0.06] hover:text-slate-900 transition-colors cursor-pointer whitespace-nowrap"
-              >
-                <Settings className="w-[19px] h-[19px] text-slate-400 shrink-0" />
-                <span>{t.nav.settings}</span>
-              </button>
-            </div>
+            {/* Settings Button in Left Rail (visible only when logged in) */}
+            {isLoggedIn && (
+              <div className="pt-3 mt-3 border-t border-[var(--apjb-border)]">
+                <button
+                  type="button"
+                  onClick={() => setSettingsOpen(true)}
+                  className="w-full flex items-center gap-3 px-3.5 min-h-[46px] rounded-2xl text-sm font-semibold text-slate-600 hover:bg-slate-500/[0.06] hover:text-slate-900 transition-colors cursor-pointer whitespace-nowrap"
+                >
+                  <Settings className="w-[19px] h-[19px] text-slate-400 shrink-0" />
+                  <span>{t.nav.settings}</span>
+                </button>
+              </div>
+            )}
           </nav>
 
           {/* Compact App Account Footer */}
@@ -415,15 +433,17 @@ function AppShell() {
           </button>
 
           <div className="flex items-center gap-2 shrink-0">
-            <motion.button
-              whileTap={{ scale: 0.92 }}
-              type="button"
-              onClick={() => setSettingsOpen(true)}
-              aria-label={t.nav.settings}
-              className="w-9 h-9 rounded-xl card-luminous text-slate-700 flex items-center justify-center shrink-0 cursor-pointer"
-            >
-              <Settings className="w-[17px] h-[17px]" />
-            </motion.button>
+            {isLoggedIn && (
+              <motion.button
+                whileTap={{ scale: 0.92 }}
+                type="button"
+                onClick={() => setSettingsOpen(true)}
+                aria-label={t.nav.settings}
+                className="w-9 h-9 rounded-xl card-luminous text-slate-700 flex items-center justify-center shrink-0 cursor-pointer"
+              >
+                <Settings className="w-[17px] h-[17px]" />
+              </motion.button>
+            )}
 
             {view !== 'login' && (
               <motion.button
@@ -612,8 +632,18 @@ function AppShell() {
         </nav>
 
         <SettingsDrawer
-          open={settingsOpen}
+          open={settingsOpen && isLoggedIn}
           onClose={() => setSettingsOpen(false)}
+          authRole={authRole}
+          currentUser={currentUser}
+          verifiedPhone={verifiedPhone}
+          adminEmail={adminEmail}
+          onProfileUpdated={(updatedUser) => {
+            setCurrentUser(updatedUser);
+            setVerifiedPhone(updatedUser.phone);
+          }}
+          onLogout={handleSettingsLogout}
+          onOpenGuide={() => navigateTo('how-it-works')}
         />
       </div>
     </MotionConfig>
